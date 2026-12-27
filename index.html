@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b2b">
+<meta name="description" content="Khushi Enterprises offline-first AI Sales Manager">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Khushi AI Sales Manager</title>
+<style>
+:root{--green:#123b2b;--gold:#d6b35a;--cream:#f7f3e8;--ink:#1f2b24}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 16px 16px;border-bottom:4px solid var(--gold)}
+header h1{font-size:21px;margin:0 0 4px}header p{margin:0;color:#f4df9d;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:white;border:1px solid #e4ddca;border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #0000000a}
+h2{font-size:17px;margin:0 0 10px;color:var(--green)}
+label{font-size:13px;font-weight:650;display:block;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfc8b8;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:11px;padding:12px 14px;font:600 14px system-ui;cursor:pointer}
+.primary{background:var(--green);color:white}.gold{background:var(--gold);color:#241d0c}.light{background:#edf2ee;color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:130px}
+#answer{white-space:pre-wrap;line-height:1.5;background:#f6f8f5;border-radius:12px;padding:13px;min-height:75px}
+.small{font-size:12px;color:#68736b;line-height:1.45}.pill{display:inline-block;background:#f5e8bc;color:#554316;border-radius:30px;padding:4px 9px;font-size:11px}
+.product{padding:10px;border:1px solid #e8e2d4;border-radius:10px;margin:8px 0}
+footer{text-align:center;font-size:12px;color:#68736b;padding:20px}
+hr{border:0;border-top:1px solid #eee7d9;margin:14px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <h1>Khushi AI Sales Manager</h1>
+ <p>Khushi Enterprises · QUALITY • TRUST • SERVICE</p>
+ <p>तपाईंको विश्वास नै हाम्रो सबैभन्दा ठूलो उपलब्धि हो।</p>
+</header>
+<main>
+ <div class="card">
+  <span class="pill">OFFLINE-FIRST · NPR 0 API COST</span>
+  <h2 style="margin-top:10px">ग्राहक स्वागत कक्ष</h2>
+  <label>भाषा चुनें</label>
+  <select id="lang"><option value="hi-IN">सरल हिंदी</option><option value="ne-NP">नेपाली</option><option value="hi-IN">भोजपुरी / हिंदी (ब्राउज़र सपोर्ट के अनुसार)</option></select>
+  <label>ग्राहक क्या पूछ रहे हैं?</label>
+  <textarea id="question" placeholder="जैसे: Panasonic washing machine कितने का है? बिजली कितना खाता है?"></textarea>
+  <div class="actions">
+   <button class="primary" id="ask">जवाब तैयार करें</button>
+   <button class="light" id="mic">🎙️ बोलकर पूछें</button>
+   <button class="gold" id="speak">🔊 जवाब सुनें</button>
+  </div>
+  <label>सेल्स मैनेजर का जवाब</label>
+  <div id="answer">नमस्ते! Khushi Enterprises में आपका स्वागत है। बताइए, आपको किस सामान या सर्विस की जरूरत है?</div>
+  <div class="actions">
+   <button class="light" id="greet">ग्राहक का स्वागत</button>
+   <button class="light" id="clear">नया ग्राहक</button>
+  </div>
+  <p class="small">ध्यान दें: यह शुरुआती ऑफलाइन सेल्स असिस्टेंट है। यह सेव किए गए उत्पादों और बिक्री-स्क्रिप्ट से जवाब देता है; ChatGPT जैसी असीमित ऑनलाइन समझ नहीं देता।</p>
+ </div>
+
+ <div class="card">
+  <h2>दुकान का मौजूदा स्टॉक</h2>
+  <div id="stock"></div>
+  <p class="small">दिए गए शुरुआती स्टॉक को बदला जा सकता है। सही बिक्री मूल्य/स्टॉक मालिक द्वारा भरें—ऐप अपने-आप कीमत नहीं गढ़ेगा।</p>
+  <label>उत्पाद का नाम</label><input id="pname" placeholder="जैसे Dish Home Remote">
+  <label>कीमत (रु.)</label><input id="pprice" type="number" min="0" placeholder="विक्रय मूल्य">
+  <label>स्टॉक संख्या</label><input id="pqty" type="number" min="0" placeholder="उपलब्ध संख्या">
+  <div class="actions"><button class="primary" id="add">उत्पाद सेव करें</button></div>
+ </div>
+
+ <div class="card">
+  <h2>मालिक डैशबोर्ड</h2>
+  <label>ग्राहक का नाम (वैकल्पिक)</label><input id="cname" placeholder="ग्राहक का नाम">
+  <label>ग्राहक की जरूरत / नोट</label><textarea id="cnote" placeholder="क्या पूछा, बजट, पसंद, फॉलो-अप"></textarea>
+  <div class="actions">
+   <button class="primary" id="savelead">लीड सेव करें</button>
+   <button class="light" id="export">बैकअप डाउनलोड</button>
+  </div>
+  <div id="leads" class="small"></div>
+ </div>
+
+ <div class="card">
+  <h2>सेटअप और मुफ्त उपयोग</h2>
+  <p class="small">यह ऐप बिना paid API के बनाया गया है। ऐप की फाइलें फोन में सेव होने के बाद इसका मुख्य इंटरफेस ऑफलाइन खुलेगा। आवाज़ पहचान (Speech Recognition) हर Android ब्राउज़र में ऑफलाइन उपलब्ध नहीं होती; कुछ फोन में इंटरनेट/Google speech service लग सकती है। आवाज़ सुनाना (Text-to-Speech) डिवाइस की उपलब्ध आवाज़ों पर निर्भर है।</p>
+  <p class="small">इंस्टॉल करने के लिए ऐप को HTTPS वेबसाइट पर रखना होगा (जैसे GitHub Pages की मुफ्त static hosting), फिर Chrome मेन्यू → “Add to Home screen” चुनें। कोई paid API या subscription इस प्रोटोटाइप में नहीं है।</p>
+ </div>
+</main>
+<footer>Khushi Enterprises · Jeetpur Tedha Road · 9845439862 · PAN 609283110</footer>
+<script>
+const $=id=>document.getElementById(id);
+const defaultProducts=[
+ {name:"Single Door Fridge",price:null,qty:2},
+ {name:"Panasonic 7.5 KG Semi-Automatic Washing Machine",price:null,qty:1},
+ {name:"Remote (mixed models)",price:null,qty:100}
+];
+let products=JSON.parse(localStorage.getItem("ke_products")||"null")||defaultProducts;
+let leads=JSON.parse(localStorage.getItem("ke_leads")||"[]");
+let lastAnswer="नमस्ते! Khushi Enterprises में आपका स्वागत है। बताइए, आपको किस सामान या सर्विस की जरूरत है?";
+function save(){localStorage.setItem("ke_products",JSON.stringify(products));localStorage.setItem("ke_leads",JSON.stringify(leads));}
+function render(){
+ $("stock").innerHTML=products.map((p,i)=>`<div class="product"><b>${esc(p.name)}</b><br>स्टॉक: ${p.qty} · कीमत: ${p.price==null?"अभी दर्ज नहीं": "रु. "+p.price} <button class="light" data-del="${i}" style="float:right;padding:5px 9px">हटाएँ</button></div>`).join("")||"अभी कोई उत्पाद नहीं";
+ $("stock").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{products.splice(+b.dataset.del,1);save();render()});
+ $("leads").innerHTML=leads.length?`सेव ग्राहक: ${leads.length}<br>`+leads.slice(-5).reverse().map(x=>`${esc(x.date)} · ${esc(x.name||"नाम नहीं")} — ${esc(x.note)}`).join("<br>"):"अभी कोई ग्राहक नोट सेव नहीं है।";
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function answer(q){
+ const t=q.toLowerCase();
+ if(!q.trim()) return "कृपया ग्राहक का सवाल लिखें या माइक्रोफोन से बोलें।";
+ const found=products.find(p=>t.includes(p.name.toLowerCase())|| (p.name.toLowerCase().includes("washing")&&(t.includes("washing")||t.includes("वाशिंग")||t.includes("कपड़ा"))) || (p.name.toLowerCase().includes("fridge")&&(t.includes("fridge")||t.includes("फ्रिज"))));
+ if(found){
+  let a=`जी, Khushi Enterprises में ${found.name} उपलब्ध स्टॉक में दर्ज है। अभी स्टॉक: ${found.qty}। `;
+  a+=found.price==null?"इसकी सही कीमत दुकान से कन्फर्म करके बताई जाएगी। ":"इसकी कीमत रु. "+found.price+" है। ";
+  a+="आपका बजट कितना है और आपको कौन-सी खासियत चाहिए? हम उसी हिसाब से सही मॉडल समझाएँगे।";
+  return a;
+ }
+ if(/price|कितना|दाम|कीमत|rate/.test(t)) return "जी, सही कीमत बताने के लिए कृपया उत्पाद का नाम या मॉडल बताइए। बिना पुष्टि के हम गलत कीमत नहीं बताएँगे।";
+ if(/discount|कम|सस्ता|महंगा|last price|छूट/.test(t)) return "जी, आपकी बात समझता हूँ। हमारा प्रयास सही सामान, भरोसेमंद सलाह और बिक्री के बाद सहायता देना है। आप अपना बजट बताइए, उपलब्ध विकल्प समझाते हैं।";
+ if(/warranty|गारंटी|वारंटी/.test(t)) return "जी, वारंटी की अवधि मॉडल और कंपनी की शर्तों पर निर्भर करती है। खरीदने से पहले बिल और वारंटी कार्ड पर लिखी शर्तें जरूर कन्फर्म कर लें।";
+ if(/repair|मरम्मत|बनाना|ठीक/.test(t)) return "जी, हम फ्रिज, वाशिंग मशीन और अन्य उपलब्ध रिपेयरिंग सेवाओं के बारे में जानकारी दे सकते हैं। कृपया मशीन का ब्रांड और समस्या बताइए।";
+ if(/hello|namaste|नमस्ते|नमस्कार/.test(t)) return "नमस्ते! Khushi Enterprises में आपका स्वागत है। आपको किस सामान या सर्विस की जरूरत है?";
+ return "जी, मैं आपकी मदद करता हूँ। कृपया बताइए: आपको कौन-सा सामान चाहिए, आपका बजट कितना है, और उसमें आपकी सबसे जरूरी जरूरत क्या है? जरूरत पड़ने पर दुकान मालिक से कीमत/स्टॉक कन्फर्म करेंगे।";
+}
+$("ask").onclick=()=>{lastAnswer=answer($("question").value);$("answer").textContent=lastAnswer;};
+$("speak").onclick=()=>{if(!("speechSynthesis" in window)){alert("इस ब्राउज़र में आवाज़ सुनाने की सुविधा उपलब्ध नहीं है।");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lastAnswer);u.lang=$("lang").value;speechSynthesis.speak(u);};
+$("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("इस ब्राउज़र में speech recognition उपलब्ध नहीं है। सवाल टाइप करें।");return;}let r=new SR();r.lang=$("lang").value;r.interimResults=false;r.onresult=e=>{$("question").value=e.results[0][0].transcript;$("ask").click()};r.onerror=()=>alert("आवाज़ पहचान नहीं हुई। माइक्रोफोन अनुमति जाँचें या सवाल टाइप करें।");r.start();};
+$("greet").onclick=()=>{lastAnswer="नमस्ते! Khushi Enterprises में आपका स्वागत है। आपकी क्या जरूरत है? मैं आपको सही सामान चुनने में मदद करूँगा।";$("answer").textContent=lastAnswer;$("speak").click();};
+$("clear").onclick=()=>{$("question").value="";lastAnswer="नमस्ते! बताइए, आपको किस सामान या सर्विस की जरूरत है?";$("answer").textContent=lastAnswer;};
+$("add").onclick=()=>{let n=$("pname").value.trim(),q=Number($("pqty").value),p=$("pprice").value.trim();if(!n||!Number.isFinite(q)||q<0){alert("उत्पाद का नाम और सही स्टॉक संख्या भरें।");return;}products.push({name:n,qty:q,price:p===""?null:Number(p)});save();render();$("pname").value=$("pprice").value=$("pqty").value="";};
+$("savelead").onclick=()=>{let note=$("cnote").value.trim();if(!note){alert("ग्राहक की जरूरत/नोट लिखें।");return;}leads.push({name:$("cname").value.trim(),note,date:new Date().toLocaleString()});save();render();$("cname").value=$("cnote").value="";};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify({products,leads,backupDate:new Date().toISOString()},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="khushi-sales-backup.json";a.click();URL.revokeObjectURL(a.href);};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
